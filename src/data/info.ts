@@ -114,7 +114,7 @@ export const projects = [
     description:
       "A simple, friendly habit tracker app designed to help users build better habits one day at a time. Features daily habit tracking, streak counters, progress visualization, and a local-first offline-capable architecture with no account required.",
     tech: ["React Native", "Expo", "TypeScript", "SQLite", "React Native Reanimated"],
-    link: "https://github.com/blitzbugg/nudge",
+    link: "https://nudge-web-five.vercel.app/",
     github: "https://github.com/blitzbugg/nudge",
     category: "Apps",
   },
@@ -213,6 +213,18 @@ export const education = [
     institution: "Kristu Jyoti College of Management and Technology",
     period: "Graduated 2025",
     description: "Successfully completed Bachelor of Computer Applications.",
+  },
+  {
+    degree: "Class 12",
+    institution: "NSS Higher Secondary School, Perunna",
+    period: "Graduated 2022",
+    description: "Completed higher secondary education with a focus on computer science and mathematics.",
+  },
+  {
+    degree: "Class 10",
+    institution: "NSS Boys School, Perunna",
+    period: "Graduated 2020",
+    description: "Completed class 10 with excellent academic performance.",
   }
 ];
 
