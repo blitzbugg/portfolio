@@ -228,6 +228,18 @@ export const education = [
   }
 ];
 
+export const certifications = [
+  {
+    title: "Cloud Computing Engineering",
+    issuer: "FutureSkills Prime",
+    authority: "IT-ITeS SSC Nasscom",
+    date: "31 August 2026",
+    description:
+      "Certificate program in Cloud Computing Engineering (Azure / AWS), aligned to competency standards developed by the IT-ITeS Sector Skills Council in collaboration with industry and government.",
+    file: "/certificates/cloud-computing.pdf",
+  },
+];
+
 export const achievements = [
   {
     title: "2nd Place – State Level Hackathon",

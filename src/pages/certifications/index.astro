@@ -1,0 +1,164 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "../../layouts/Layout.astro";
+import SectionHeader from "../../components/SectionHeader.astro";
+import { certifications } from "../../data/info";
+
+// The newest certificate gets the large "featured" treatment; the rest fall
+// into a two-up grid. Adding an entry to `certifications` is all it takes to
+// publish a new credential.
+const [featured, ...rest] = certifications;
+
+const pdfSrc = (file: string) => `${file}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`;
+const downloadName = (file: string) => file.split("/").pop() ?? file;
+const yearOf = (date: string) => date.match(/\d{4}/)?.[0] ?? "";
+
+const primaryButton =
+  "inline-flex flex-1 items-center justify-center gap-2.5 rounded-xl bg-foreground px-6 py-3.5 text-[10px] sm:text-xs font-black uppercase tracking-[0.16em] text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+const ghostButton =
+  "inline-flex flex-1 items-center justify-center gap-2.5 rounded-xl border border-border bg-white px-6 py-3.5 text-[10px] sm:text-xs font-black uppercase tracking-[0.16em] text-foreground transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+---
+
+<Layout
+  title="Certifications"
+  description="Verified certifications and credential programs, including Cloud Computing Engineering in Azure and AWS."
+>
+  <SectionHeader title="Certifications" subtitle="Credentials" />
+
+  <p class="text-xl text-foreground/60 mb-16 max-w-2xl leading-relaxed">
+    Programs I've completed and the certificates issued for them — every credential links straight
+    to its original document.
+  </p>
+
+  {
+    featured && (
+      <article class="reveal group relative overflow-hidden rounded-[2.5rem] sm:rounded-[3rem] border border-[#E0E0E0] bg-white shadow-sm transition-all duration-700 shadow-[#2E2E2E]/5 hover:shadow-xl hover:border-primary/20">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/5 blur-[100px] transition-colors group-hover:bg-primary/10" />
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-5">
+          {/* Document */}
+          <div class="p-4 sm:p-6 lg:col-span-3 lg:p-8">
+            <div class="relative rounded-[1.5rem] border border-[#E0E0E0] bg-[#F4F4F4] p-2 shadow-inner sm:rounded-[2rem] sm:p-3">
+              <iframe
+                src={pdfSrc(featured.file)}
+                title={`${featured.title} certificate issued by ${featured.authority ?? featured.issuer}`}
+                loading="lazy"
+                class="block aspect-[842/595] w-full rounded-[1rem] bg-white sm:rounded-[1.5rem]"
+              >
+                <p class="p-6 text-center text-sm text-foreground/60">
+                  Your browser can't display the certificate preview.
+                  <a class="font-bold text-primary underline underline-offset-4" href={featured.file}>Open the PDF</a>.
+                </p>
+              </iframe>
+
+              <div class="absolute -right-3 -top-3 hidden h-20 w-20 rotate-6 flex-col items-center justify-center rounded-full border border-[#E0E0E0] bg-white shadow-lg shadow-[#2E2E2E]/10 sm:-right-4 sm:-top-4 sm:flex">
+                <span class="font-caveat text-2xl leading-none text-primary">{yearOf(featured.date)}</span>
+                <span class="mt-1 text-[7px] font-black uppercase tracking-[0.2em] text-foreground/40">Issued</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Details */}
+          <div class="flex flex-col border-t border-[#E0E0E0] p-6 sm:p-10 lg:col-span-2 lg:border-l lg:border-t-0 lg:p-12">
+            <p class="mb-6 text-[10px] font-black uppercase tracking-[0.3em] text-primary">
+              {featured.issuer}
+              {featured.authority && (
+                <>
+                  <span class="px-2 text-foreground/25">/</span>
+                  {featured.authority}
+                </>
+              )}
+            </p>
+
+            <h2 class="mb-5 text-3xl font-black leading-[1] tracking-tighter text-foreground sm:text-4xl">
+              {featured.title}
+            </h2>
+
+            <p class="mb-8 font-light leading-relaxed text-[#2E2E2E]/70">{featured.description}</p>
+
+            <div class="mb-10 flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50">
+              <Icon name="lucide:badge-check" class="h-4 w-4 text-primary" />
+              Issued {featured.date}
+            </div>
+
+            <div class="mt-auto flex flex-col gap-3 sm:flex-row">
+              <a href={pdfSrc(featured.file)} target="_blank" rel="noreferrer" class={primaryButton}>
+                View certificate
+                <Icon name="lucide:arrow-up-right" class="h-4 w-4" />
+              </a>
+              <a href={featured.file} download={downloadName(featured.file)} class={ghostButton}>
+                Download PDF
+                <Icon name="lucide:download" class="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  {
+    rest.length > 0 && (
+      <div class="mt-6 grid grid-cols-1 gap-6 md:mt-8 md:grid-cols-2 md:gap-8">
+        {rest.map((cert) => (
+          <article class="reveal-scale group flex flex-col overflow-hidden rounded-[2.5rem] border border-[#E0E0E0] bg-white shadow-sm transition-all duration-700 shadow-[#2E2E2E]/5 hover:border-primary/20 hover:shadow-xl">
+            <div class="p-4 pb-0 sm:p-5 sm:pb-0">
+              <iframe
+                src={pdfSrc(cert.file)}
+                title={`${cert.title} certificate issued by ${cert.authority ?? cert.issuer}`}
+                loading="lazy"
+                class="block aspect-[842/595] w-full rounded-[1.5rem] border border-[#E0E0E0] bg-white"
+              >
+                <p class="p-6 text-center text-sm text-foreground/60">
+                  Your browser can't display the certificate preview.
+                  <a class="font-bold text-primary underline underline-offset-4" href={cert.file}>Open the PDF</a>.
+                </p>
+              </iframe>
+            </div>
+
+            <div class="flex flex-1 flex-col p-8 sm:p-10">
+              <p class="mb-4 text-[10px] font-black uppercase tracking-[0.3em] text-primary">
+                {cert.issuer}
+                {cert.authority && (
+                  <>
+                    <span class="px-2 text-foreground/25">/</span>
+                    {cert.authority}
+                  </>
+                )}
+              </p>
+              <h3 class="mb-4 text-2xl font-black leading-[1.05] tracking-tighter text-foreground sm:text-3xl">
+                {cert.title}
+              </h3>
+              <p class="mb-6 font-light leading-relaxed text-[#2E2E2E]/70">{cert.description}</p>
+              <p class="mb-8 text-[10px] font-black uppercase tracking-[0.2em] text-foreground/50">
+                Issued {cert.date}
+              </p>
+              <div class="mt-auto flex flex-col gap-3 sm:flex-row">
+                <a href={pdfSrc(cert.file)} target="_blank" rel="noreferrer" class={primaryButton}>
+                  View
+                  <Icon name="lucide:arrow-up-right" class="h-4 w-4" />
+                </a>
+                <a href={cert.file} download={downloadName(cert.file)} class={ghostButton}>
+                  Download
+                  <Icon name="lucide:download" class="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="reveal mt-8 flex flex-col items-center justify-center rounded-[2.5rem] border-2 border-dashed border-border p-10 text-center sm:p-12">
+    <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-primary/30 text-primary">
+      <Icon name="lucide:plus" class="h-5 w-5" />
+    </div>
+    <p class="text-[10px] font-black uppercase tracking-[0.4em] text-foreground/40">
+      More certifications in progress
+    </p>
+    <p class="mt-4 max-w-sm font-light leading-relaxed text-foreground/50">
+      New credentials are added here as they're earned.
+    </p>
+  </div>
+</Layout>
