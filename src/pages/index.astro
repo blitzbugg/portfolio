@@ -27,12 +27,13 @@ const latestPosts = (await getMediumPosts()).slice(0, 3);
 			
 			<div class="mb-10 sm:mb-12 max-w-full">
 				<p class="text-lg md:text-3xl text-[#2E2E2E]/60 mb-4 sm:mb-6 handwritten italic px-1">Hey there! I'm</p>
-				<h1 class="text-[4.8vw] xs:text-4xl sm:text-8xl md:text-7xl lg:text-[6.5rem] font-black tracking-[-0.06em] mb-4 sm:mb-6 leading-[0.85] overflow-visible">
+				<h1 aria-label={name} class="text-[4.8vw] xs:text-4xl sm:text-8xl md:text-7xl lg:text-[6.5rem] font-black tracking-[-0.06em] mb-4 sm:mb-6 leading-[0.85] overflow-visible">
 					<div class="relative inline-block max-w-full">
-						<span class="text-[#2E2E2E] drop-shadow-sm whitespace-nowrap inline-block">{name}</span>
-						<div class="absolute -bottom-4 -right-2 sm:-bottom-8 sm:right-0 md:-right-12 text-[10px] sm:text-2xl md:text-5xl text-[#2D74C7] transform rotate-6 drop-shadow-md font-caveat">
-							Ananthu
-						</div>
+						<span class="text-[#2E2E2E] drop-shadow-sm whitespace-nowrap inline-flex items-baseline" aria-hidden="true">
+							<span>Ananth</span>
+							<span class="name-squish"><span>apadmanabhan</span></span>
+							<span class="name-grow"><span>u</span></span>
+						</span>
 					</div>
 				</h1>
 				
@@ -228,5 +229,64 @@ const latestPosts = (await getMediumPosts()).slice(0, 3);
 	@keyframes spin {
 		from { transform: rotate(0deg); }
 		to { transform: rotate(360deg); }
+	}
+
+	/* Name compression: Ananthapadmanabhan -> Ananthu */
+	.name-squish,
+	.name-grow {
+		display: inline-grid;
+		animation-duration: 1.1s;
+		animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+		animation-fill-mode: forwards;
+	}
+	.name-squish > span,
+	.name-grow > span {
+		display: inline-block;
+		min-width: 0;
+		overflow: hidden;
+		/* keep ascenders/descenders (b, p, d) from being clipped */
+		padding-block: 0.15em;
+		margin-block: -0.15em;
+		animation-duration: 1.1s;
+		animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+		animation-fill-mode: forwards;
+	}
+
+	/* The long part collapses */
+	.name-squish {
+		grid-template-columns: 1fr;
+		animation-name: squish-width;
+		animation-delay: 1.8s;
+	}
+	.name-squish > span {
+		transform-origin: left center;
+		animation-name: squish-content;
+		animation-delay: 1.8s;
+	}
+
+	/* The "u" grows in as the rest collapses */
+	.name-grow {
+		grid-template-columns: 0fr;
+		animation-name: grow-width;
+		animation-delay: 2.1s;
+	}
+	.name-grow > span {
+		opacity: 0;
+		animation-name: grow-content;
+		animation-delay: 2.1s;
+	}
+
+	@keyframes squish-width   { to { grid-template-columns: 0fr; } }
+	@keyframes squish-content { to { opacity: 0; filter: blur(6px); transform: scaleX(0.3); } }
+	@keyframes grow-width     { to { grid-template-columns: 1fr; } }
+	@keyframes grow-content   { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: blur(0); } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.name-squish, .name-squish > span,
+		.name-grow, .name-grow > span { animation: none; }
+		.name-squish { grid-template-columns: 0fr; }
+		.name-squish > span { opacity: 0; }
+		.name-grow { grid-template-columns: 1fr; }
+		.name-grow > span { opacity: 1; }
 	}
 </style>
