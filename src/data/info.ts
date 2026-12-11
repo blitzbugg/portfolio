@@ -238,6 +238,14 @@ export const certifications = [
       "Certificate program in Cloud Computing Engineering (Azure / AWS), aligned to competency standards developed by the IT-ITeS Sector Skills Council in collaboration with industry and government.",
     file: "/certificates/cloud-computing.pdf",
   },
+  {
+    title: "Database Management System",
+    issuer: "NPTEL",
+    authority: "IIT Kharagpur",
+    date: "31 July 2026",
+    description: "Certificate program in Database Management System, covering fundamental concepts and practical applications.",
+    file: "/certificates/DBMS.pdf",
+  }
 ];
 
 export const achievements = [
