@@ -245,6 +245,30 @@ export const certifications = [
     date: "31 July 2026",
     description: "Certificate program in Database Management System, covering fundamental concepts and practical applications.",
     file: "/certificates/DBMS.pdf",
+  },
+  {
+    title: "IT Industry Practice Program",
+    issuer: "Faith Infotech Academy",
+    authority: "Technopark, Trivandrum",
+    date: "May 23 2026",
+    description: "Completed IT Industry Practice Program, gaining hands-on experience in real-world software development practices.",
+    file: "/certificates/faith.pdf",
+  },
+  {
+    title: "2nd Place – State Level Hackathon",
+    issuer: "IEDC (Authentic Techmasters)",
+    authority: "Inovus Labs IEDC",
+    date: "14 February 2026",
+    description: "Secured 2nd place in a state-level hackathon by developing a innovative technical solution under time constraints.",
+    file: "/certificates/hackathon.pdf",
+  },
+  {
+    title: "Resource Person - Workshop on web design and development",
+    issuer: "IQAC, Kristu Jyoti College of Management and Technology",
+    authority: "Kristu Jyoti College of Management and Technology",
+    date: "5 April 2023",
+    description: "Served as a resource person for a workshop on web design and development, sharing knowledge and expertise with participants.",
+    file: "/certificates/workshop.pdf",
   }
 ];
 
